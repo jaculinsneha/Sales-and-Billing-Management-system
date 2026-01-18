@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html  xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<form th:action="@{/details}" method="post">
+    <label>Customer:</label>
+    <select name="customer_id">
+        <option th:each="c : ${customer}"
+                th:value="${c.customer_id}"
+                th:text="${c.customer_name}">
+        </option>
+    </select>
+    <br><br>
+    <label>Item:</label>
+    <select name="item_id">
+        <option th:each="i : ${item}"
+                th:value="${i.item_id}"
+                th:text="${i.item_name}">
+        </option>
+    </select>
+    <br><br>
+
+    <button type="submit">Submit</button>
+</body>
+</html>

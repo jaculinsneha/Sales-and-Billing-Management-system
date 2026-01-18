@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html  xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<table border="1">
+<tr>
+    <th>ID</th><th>Customer</th><th>Item</th><th>Total</th><th>Date</th>
+</tr>
+<tr th:each="s : ${sales}">
+    <td th:text="${s.sales_id}"></td>
+    <td th:text="${s.customer.customer_name}"></td>
+    <td th:text="${s.item.item_name}"></td>
+    <td th:text="${s.total}"></td>
+    <td th:text="${s.date}"></td>
+</tr>
+</table>
+</body>
+</html>
